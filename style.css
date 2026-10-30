@@ -1537,26 +1537,25 @@ img.produto-foto {
 
 
 
-
 /* ========================================================
    AJUSTE DE DESIGN PARA O RESULTADO DA BUSCA
    ======================================================== */
-
-/* Força os cards da busca a terem tamanho de vitrine e ficarem alinhados */
 .produtos .card-produto {
     background-color: #ffffff !important;
     border: 1px solid #f0e7e7 !important;
     border-radius: 12px !important;
     padding: 15px !important;
-    max-width: 300px !important; /* Controla a largura para não esticar na tela */
+    max-width: 300px !important;
     margin: 0 auto 20px auto !important;
     box-shadow: 0 4px 15px rgba(77, 48, 59, 0.06) !important;
     text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
 }
 
-/* Ajusta o container da imagem para mostrar o perfume e a tampa INTEIROS */
 .produtos .produto-imagem-wrapper {
-    height: 220px !important; /* Altura ideal de vitrine */
+    height: 220px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1570,10 +1569,9 @@ img.produto-foto {
     max-height: 100% !important;
     width: auto !important;
     height: auto !important;
-    object-fit: contain !important; /* Mostra o vidro e a tampa completos, sem cortes */
+    object-fit: contain !important;
 }
 
-/* Centraliza os textos abaixo da foto */
 .produtos .produto-info {
     padding: 10px 0 0 0 !important;
     text-align: center !important;
@@ -1584,13 +1582,9 @@ img.produto-foto {
     margin: 5px 0 !important;
 }
 
-/* ESCONDE a descrição longa e os botões de interesse apenas no catálogo */
+/* ESCONDE APENAS A DESCRIÇÃO LONGA E OS BOTÕES DE INPUT ANTIGOS */
 .produtos .produto-desc,
 .produtos .produto-info button,
-.produtos .btn-comprar,
 .produtos [class*="Qtd"] {
-    display: none !important; /* Remove o excesso para o card ficar limpo e moderno */
+    display: none !important;
 }
-
-
-

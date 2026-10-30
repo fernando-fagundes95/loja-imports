@@ -151,18 +151,18 @@ $resultado = $conexao->query($sql);
         <!-- PRODUTOS EM DESTAQUE -->
         <section class="secao-produtos" id="produtos">
             <!-- Barra de Pesquisa com retorno automático -->
-    <div class="container-busca" style="text-align: center; margin: 0 auto 40px auto; width: 100%;">
-        <form action="index.php#produtos" method="GET" style="display: inline-flex; gap: 10px; width: 90%; max-width: 500px; justify-content: center; align-items: center;">
-            <input type="text" name="busca" id="campo-busca" placeholder="Pesquisar perfume ou marca..." 
-                   value="<?php echo isset($_GET['busca']) ? htmlspecialchars($_GET['busca']) : ''; ?>"
-                   oninput="if(this.value === '') { window.location.href='index.php#produtos'; }"
-                   style="flex: 1; padding: 12px 20px; border: 1px solid #f0e1e4; border-radius: 25px; font-family: 'Montserrat', sans-serif; outline: none; font-size: 15px;">
-            
-            <button type="submit" style="background-color: #b77b8e; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap;">
-                Buscar
-            </button>
-        </form>
-    </div>
+            <div class="container-busca" style="text-align: center; margin: 0 auto 40px auto; width: 100%;">
+                <form action="index.php#produtos" method="GET" style="display: inline-flex; gap: 10px; width: 90%; max-width: 500px; justify-content: center; align-items: center;">
+                    <input type="text" name="busca" id="campo-busca" placeholder="Pesquisar perfume ou marca..."
+                        value="<?php echo isset($_GET['busca']) ? htmlspecialchars($_GET['busca']) : ''; ?>"
+                        oninput="if(this.value === '') { window.location.href='index.php#produtos'; }"
+                        style="flex: 1; padding: 12px 20px; border: 1px solid #f0e1e4; border-radius: 25px; font-family: 'Montserrat', sans-serif; outline: none; font-size: 15px;">
+
+                    <button type="submit" style="background-color: #b77b8e; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap;">
+                        Buscar
+                    </button>
+                </form>
+            </div>
 
             <div class="titulo-secao">
                 <span>SELEÇÃO ESPECIAL</span>
@@ -170,50 +170,43 @@ $resultado = $conexao->query($sql);
                 <p>Encontre produtos para presentear ou se presentear.</p>
             </div>
             <div class="produtos">
-                
+
                 <?php while ($produto = $resultado->fetch_assoc()): ?>
 
-                    <article class="card-produto">
-                        <div class="produto-imagem-wrapper">
-                            <!-- CLIQUE NA FOTO: Abre os detalhes do produto de cima -->
-                            <a href="produto.php?id=<?php echo $produto['id']; ?>">
-                                <img src="IMG-Bellafagundes/<?php echo $produto['imagem']; ?>" alt="<?php echo $produto['nome']; ?>">
-                            </a>
-                        </div>
+                     <article class="card-produto">
+            <div class="produto-imagem-wrapper">
+                <!-- CLIQUE NA FOTO: Abre os detalhes do produto -->
+                <a href="produto.php?id=<?php echo $produto['id']; ?>">
+                    <img src="IMG-Bellafagundes/<?php echo $produto['imagem']; ?>" alt="<?php echo $produto['nome']; ?>">
+                </a>
+            </div>
 
-                        <div class="produto-info">
-                            <span class="produto-categoria">
-                                <?php echo $produto['marca']; ?> | <?php echo $produto['categoria']; ?>
-                            </span>
+            <div class="produto-info">
+                <span class="produto-categoria">
+                    <?php echo $produto['marca']; ?>
+                </span>
+                
+                <h3 class="produto-nome"><?php echo $produto['nome']; ?></h3>
+                
+                <p class="produto-descricao">
+                    <?php echo $produto['descricao']; ?>
+                </p>
 
-                            <h4 class="produto-name">
-                                <!-- CLIQUE NO NOME: Também abre a página de detalhes se clicar aqui -->
-                                <a href="produto.php?id=<?php echo $produto['id']; ?>" style="text-decoration: none; color: inherit;">
-                                    <?php echo $produto['nome']; ?> (<?php echo $produto['ml']; ?>ml)
-                                </a>
-                            </h4>
+                <div class="produto-meta">
+                    <span class="produto-preco">
+                        R$ <?php echo number_format($produto['preco'], 2, ',', '.'); ?>
+                    </span>
+                    <span class="produto-estoque">
+                        Qtd: <?php echo $produto['quantidade']; ?>
+                    </span>
+                </div>
 
-                            <p class="produto-desc">
-                                <?php echo $produto['descricao']; ?>
-                            </p>
+                <button class="btn-interesse" onclick="adicionarAoCarrinho('<?php echo $produto['nome']; ?>', <?php echo $produto['preco']; ?>)">
+                    Tenho Interesse
+                </button>
+            </div>
+        </article>
 
-
-
-                            <div class="produto-meta">
-                                <span class="produto-preco">
-                                    R$ <?php echo number_format($produto['preco'], 2, ',', '.'); ?>
-                                </span>
-                                <span class="produto-estoque">
-                                    Qtd: <?php echo $produto['quantidade']; ?>
-                                </span>
-                            </div>
-
-                            <button class="btn-comprar btn-add-carrinho" data-nome="<?php echo $produto['nome']; ?>" data-preco="<?php echo $produto['preco']; ?>">
-                                Tenho Interesse
-                            </button>
-
-                        </div>
-                    </article>
                 <?php endwhile; ?>
             </div>
 
@@ -346,7 +339,7 @@ $resultado = $conexao->query($sql);
             <div class="rodape-links">
                 <h3>Atendimento</h3>
                 <p>Entre em contato para consultar produtos, preços e disponibilidade.</p>
-                <a href="https://wa.me/55SEUDDDSEUNUMERO"
+                <a href="https://wa.me/5543984381586"
                     target="_blank"
                     rel="noopener noreferrer">
                     Atendimento pelo WhatsApp
@@ -472,6 +465,8 @@ $resultado = $conexao->query($sql);
                 totalGeral += subtotal;
                 totalItens += item.quantidade;
 
+                textoMensagemWhats += ` • ${item.nome} (Qtd: ${item.quantidade}) - R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+
                 const divItem = document.createElement('div');
                 divItem.style.display = 'flex';
                 divItem.style.justifyContent = 'space-between';
@@ -483,27 +478,31 @@ $resultado = $conexao->query($sql);
                 divItem.innerHTML = `
                 <div style="text-align: left;">
                     <h4 style="margin:0; font-size:1rem; color:#333; font-family: 'Montserrat', sans-serif;">${item.nome}</h4>
-                    <small style="color:#888;">Qtd: ${item.quantidade} x R$ ${item.preco.toFixed(2).replace('.', ',')}</small>
+                    <small style="color:#888;">Qtd: ${item.quantidade} x R$ ${parseFloat(item.preco).toFixed(2).replace('.', ',')}</small>
                 </div>
                 <div style="display: flex; align-items: center; gap: 12px;">
-                    <strong style="color:#db909b;">R$ ${subtotal.toFixed(2).replace('.', ',')}</strong>
+                    <strong style="color: #db909b;">R$ ${subtotal.toFixed(2).replace('.', ',')}</strong>
                     <button onclick="removerDaSacola('${item.nome}')" style="background: none; border: none; color: #ff4d4d; font-size: 22px; font-weight: bold; cursor: pointer; padding: 0 5px; line-height: 1;">&times;</button>
                 </div>
             `;
 
                 carrinhoItensContainer.appendChild(divItem);
-                textoMensagemWhats += `- ${item.nome} (Qtd: ${item.quantidade}) - R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
             });
 
             if (carrinhoContador) carrinhoContador.innerText = totalItens;
             if (carrinhoValorTotal) carrinhoValorTotal.innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
 
-            textoMensagemWhats += `\n*Total do Pedido:* R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+            textoMensagemWhats += `\n\n\n*Total do Pedido:* R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
 
-            // Link perfeitamente estruturado e direcionado para o seu WhatsApp comercial
             if (btnEnviarWhatsapp) {
-                btnEnviarWhatsapp.setAttribute('href', `https://wa.me/5543984381586?text=${encodeURIComponent(textoMensagemWhats)}`);
+                btnEnviarWhatsapp.setAttribute('href', `https://wa.me{encodeURIComponent(textoMensagemWhats)}`);
             }
+        }
+
+
+        // Link perfeitamente estruturado e direcionado para o seu WhatsApp comercial
+        if (btnEnviarWhatsapp) {
+            btnEnviarWhatsapp.setAttribute('href', `https://wa.me/5543984381586?text=${encodeURIComponent(textoMensagemWhats)}`);
         }
     </script>
 </body>

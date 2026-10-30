@@ -2,25 +2,27 @@
 // excluir-produto.php
 include("conexao.php");
 
-// Verifica se recebeu o ID do produto pela URL
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']);
 
-    // 1. Buscar o caminho da foto antes de deletar o registro
-    $sql_foto = "SELECT foto FROM produtos WHERE id = $id";
+    // 1. Buscar o nome correto da imagem (coluna 'imagem') antes de deletar
+    $sql_foto = "SELECT imagem FROM produtos WHERE id = $id";
     $res_foto = $conexao->query($sql_foto);
     
-    if ($res_foto->num_rows > 0) {
+    if ($res_foto && $res_foto->num_rows > 0) {
         $produto = $res_foto->fetch_assoc();
-        $caminho_foto = $produto['foto'];
+        $nome_imagem = $produto['imagem'];
         
-        // Se o arquivo da foto existir na pasta, apaga ele do servidor
-        if (file_exists($caminho_foto)) {
-            unlink($caminho_foto);
+        // Caminho da pasta onde ficam salvas as fotos dos seus perfumes
+        $caminho_final = "IMG-Bellafagundes/" . $nome_imagem;
+        
+        // Se a foto existir fisicamente na pasta, ela é apagada para economizar espaço
+        if (file_exists($caminho_final)) {
+            unlink($caminho_final);
         }
     }
 
-    // 2. Deleta o produto do banco de dados
+    // 2. Deleta o produto do banco de dados definitivamente
     $sql_deletar = "DELETE FROM produtos WHERE id = $id";
     
     if ($conexao->query($sql_deletar) === TRUE) {
@@ -29,10 +31,9 @@ if (isset($_GET['id'])) {
                 window.location.href = 'listar-produtos.php';
               </script>";
     } else {
-        echo "Erro ao excluir o produto: " . $conexao->error;
+        echo "Erro ao excluir: " . $conexao->error;
     }
 } else {
-    // Se tentarem acessar a página sem passar um ID, joga de volta para a lista
     header("Location: listar-produtos.php");
 }
 
