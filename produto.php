@@ -23,7 +23,7 @@ if (isset($_GET['id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $produto['nome']; ?> - Bella Fagundes Imports</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=40">
     <style>
         .container-detalhes {
             max-width: 1000px;
@@ -115,16 +115,15 @@ if (isset($_GET['id'])) {
                         "- " + nomeProd + " (Qtd: 1) - R$ " + precoProd + "\n\n" +
                         "*Total do Pedido:* R$ " + precoProd;
 
-                   var linkInstante = "https://wa.me/5543999701271?text=" + encodeURIComponent(mensagem);
+                    var linkInstante = "https://wa.me/5543999701271?text=" + encodeURIComponent(mensagem);
 
                     window.location.href = linkInstante;
                 }
-          
-
-     </script>
+            </script>
         </div>
     </main>
-</div>
+    </div>
 
 </body>
+
 </html>

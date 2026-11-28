@@ -33,12 +33,12 @@ $resultado = $conexao->query($sql);
 
     <meta name="description" content="Descubra perfumes femininos, masculinos, perfumes árabes e cosméticos na Bella Fagundes Imports.">
 
-    <link rel="preconnect" href="https://googleapis.com">
+        <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
 
-    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=54">
 </head>
 
 
@@ -60,16 +60,18 @@ $resultado = $conexao->query($sql);
 
         </div>
 
-        <nav class="menu">
-            <a href="#inicio">Início</a>
-            <a href="#femininos">Femininos</a>
-            <a href="#masculinos">Masculinos</a>
-            <a href="#arabes">Perfumes Árabes</a>
-            <a href="#cosmeticos">Cosméticos</a>
+                <nav class="menu">
+            <a href="index.php">Início</a>
+            <a href="index.php?categoria=Feminino#produtos">Femininos</a>
+            <a href="index.php?categoria=Masculino#produtos">Masculinos</a>
+            <a href="index.php?categoria=Arabe#produtos">Perfumes Árabes</a>
+           <a href="#skincare">Skincare</a>
+
             <button id="btn-abrir-carrinho" class="carrinho-icone">
                 🛒 <span id="carrinho-contador">0</span>
             </button>
         </nav>
+
 
         <a href="#produtos" class="botao-cabecalho">
             Explorar loja
@@ -83,6 +85,18 @@ $resultado = $conexao->query($sql);
         <section class="banner" id="inicio">
 
             <div class="banner-conteudo">
+
+
+        <a href="https://www.instagram.com/bellafagundesimports/" target="_blank" rel="noopener noreferrer" class="insta-topo-mobile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@bellafagundesimports</span>
+        </a>
+
+
 
                 <span class="etiqueta">
                     BELEZA • PERFUMARIA • ELEGÂNCIA
@@ -104,11 +118,7 @@ $resultado = $conexao->query($sql);
 
             </div>
 
-            <div class="banner-decoracao">
-                <span>BF</span>
-                <p>Sinta-se única.</p>
-            </div>
-
+               
         </section>
 
         <!-- CATEGORIAS -->
@@ -119,33 +129,39 @@ $resultado = $conexao->query($sql);
                 <span style="font-size: 20px; letter-spacing: 2px;">Beleza e fragrâncias para todos os estilos.</span>
             </div>
 
-            <div class="categorias">
+                        <div class="categorias">
 
-                <a href="#femininos" class="categoria categoria-feminina">
+                <a href="index.php?categoria=Feminino#produtos" class="categoria categoria-feminina">
                     <span class="icone-categoria">🌸</span>
                     <h3>Perfumes Femininos</h3>
                     <p>Fragrâncias que encantam</p>
                 </a>
 
-                <a href="#masculinos" class="categoria categoria-masculina">
+                <a href="index.php?categoria=Masculino#produtos" class="categoria categoria-masculina">
                     <span class="icone-categoria">🖤</span>
                     <h3>Perfumes Masculinos</h3>
                     <p>Presença e personalidade</p>
                 </a>
 
-                <a href="#arabes" class="categoria categoria-arabe">
+                <a href="index.php?categoria=Arabe#produtos" class="categoria categoria-arabe">
                     <span class="icone-categoria">✨</span>
                     <h3>Perfumes Árabes</h3>
                     <p>Intensidade e sofisticação</p>
                 </a>
 
-                <a href="#produtos" class="categoria categoria-cosmeticos">
+                <a href="index.php?categoria=Frances#produtos" class="categoria categoria-cosmeticos">
                     <span class="icone-categoria">🗼</span>
                     <h3>Perfumes Franceses</h3>
                     <p>O clássico luxo parisiense</p>
                 </a>
-            </div>
 
+
+                    <a href="#skincare" class="categoria categoria-skincare">
+                    <span class="icone-categoria">🧴</span>
+                    <h3>Skincare</h3>
+                    <p>Cuidados e beleza para sua pele e Cabelo</p>
+                </a>
+            </div>
 
 
 
@@ -175,8 +191,7 @@ $resultado = $conexao->query($sql);
                 <span style="font-size: 20px; letter-spacing: 2px;">Encontre produtos para presentear ou se presentear.</span>
 
             </div>
-            <div class="produtos" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;">
-
+            <div class="produtos">
 
                 <?php while ($produto = $resultado->fetch_assoc()): ?>
 
@@ -290,7 +305,7 @@ $resultado = $conexao->query($sql);
             </div>
 
             <!-- Container que segura os cards perfeitamente alinhados -->
-            <div class="produtos-grid" style="display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; width: 100%; max-width: 1200px; margin: 0 auto;">
+            <div class="produtos-grid">
                 <?php
                 // Busca os produtos com promocao igual a 1
                 $query_ofertas = "SELECT * FROM produtos WHERE promocao = 1 ORDER BY id DESC";
@@ -298,27 +313,40 @@ $resultado = $conexao->query($sql);
 
                 while ($produto_promo = mysqli_fetch_assoc($result_ofertas)) {
                 ?>
-                    <article class="card-produto">
 
-                        <!-- Foto do Perfume Tratada Ocupando Todo o Espaço -->
-                        <div style="width: 100%; height: 250px; position: relative; background: #fff; border-radius: 8px 8px 0 0; overflow: hidden;">
+
+                    <article class="card-produto">
+                        <div class="produto-imagem-wrapper" style="position: relative;">
                             <span style="position: absolute; top: 5px; left: 5px; background: #bfa37c; color: white; font-size: 10px; padding: 3px 8px; font-weight: bold; border-radius: 3px; text-transform: uppercase; z-index: 10;">PROMOÇÃO</span>
-                            <a href="produto.php?id=<?php echo $produto_promo['id']; ?>" style="display: block; width: 100%; height: 100%;">
-                                <img src="IMG-Bellafagundes/<?php echo $produto_promo['imagem']; ?>" alt="<?php echo $produto_promo['nome']; ?>" style="width: 100% !important; height: 100% !important; object-fit: cover !important;">
+                            <a href="produto.php?id=<?php echo $produto_promo['id']; ?>">
+                                <img src="IMG-Bellafagundes/<?php echo $produto_promo['imagem']; ?>" alt="<?php echo $produto_promo['nome']; ?>">
                             </a>
                         </div>
 
+                        <div class="produto-info">
+                            <span class="produto-categoria">
+                                <?php echo $produto_promo['marca']; ?> | <?php echo $produto_promo['categoria']; ?>
+                            </span>
 
+                            <h4 class="produto-name">
+                                <a href="produto.php?id=<?php echo $produto_promo['id']; ?>" style="text-decoration: none; color: inherit;">
+                                    <?php echo $produto_promo['nome']; ?> (<?php echo $produto_promo['ml']; ?>ml)
+                                </a>
+                            </h4>
 
-                        <!-- Dados do Perfume -->
-                        <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 10px;">
-                            <div>
-                                <span style="font-size: 11px; color: #bfa37c; font-weight: bold; text-transform: uppercase;"><?php echo $produto_promo['marca']; ?></span>
-                                <h4 style="margin: 5px 0; font-size: 16px; color: #333; font-weight: bold;"><?php echo $produto_promo['nome']; ?> (<?php echo $produto_promo['ml']; ?>ml)</h4>
-                                <p style="font-size: 12px; color: #777; line-height: 1.4; margin: 5px 0; height: 34px; overflow: hidden; text-overflow: ellipsis;"><?php echo $produto_promo['descricao']; ?></p>
+                            <p class="produto-desc">
+                                <?php echo $produto_promo['descricao']; ?>
+                            </p>
+
+                            <div class="produto-meta">
+                                <span class="produto-preco">
+                                    R$ <?php echo number_format($produto_promo['preco'], 2, ',', '.'); ?>
+                                </span>
+                                <span class="produto-estoque">
+                                    Qtd: <?php echo $produto_promo['quantidade']; ?>
+                                </span>
                             </div>
 
-                            <!-- ESTRUTURA AUTOMÁTICA DE PAGAMENTO (10X E PIX) -->
                             <?php
                             $preco_dinamico = $produto_promo['preco'];
                             $parcelas = 10;
@@ -328,23 +356,19 @@ $resultado = $conexao->query($sql);
                             $valor_pix = $preco_dinamico * (1 - $desconto_pix);
                             ?>
 
-                            <!-- PREÇO PRINCIPAL ALINHADO -->
-                            <div style="margin-top: 8px;">
-                                <strong class="preco-principal-loja" style="font-size: 20px; color: #333; font-weight: bold;">R$ <?php echo number_format($produto_promo['preco'], 2, ',', '.'); ?></strong>
-                                <span style="font-size: 11px; color: #666; background: #f5f5f5; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">Qtd: <?php echo $produto_promo['quantidade']; ?></span>
+                            <div class="info-pagamento-vitrine">
+                                <p class="parcelas-vitrine">ou 10x de <strong>R$ <?php echo number_format($valor_parcela, 2, ',', '.'); ?></strong> sem juros</p>
+                                <p class="pix-vitrine">❖ R$ <?php echo number_format($valor_pix, 2, ',', '.'); ?> à vista no Pix</p>
                             </div>
 
-                            <div class="info-pagamento-vitrine" style="margin-top: 5px;">
-                                <p class="parcelas-vitrine" style="margin: 2px 0; font-size: 13px;">ou 10x de <strong>R$ <?php echo number_format($valor_parcela, 2, ',', '.'); ?></strong> sem juros</p>
-                                <p class="pix-vitrine" style="margin: 2px 0; font-size: 13px; color: #bfa37c;">❖ R$ <?php echo number_format($valor_pix, 2, ',', '.'); ?> à vista no Pix</p>
-                            </div>
-
-                            <!-- Botão Dinâmico da Sacola Rosa -->
                             <button onclick="adicionarNaSacola(<?php echo $produto_promo['id']; ?>, '<?php echo addslashes($produto_promo['nome']); ?>', <?php echo $produto_promo['preco']; ?>, 'IMG-Bellafagundes/<?php echo $produto_promo['imagem']; ?>')" class="btn-comprar btn-add-carrinho" data-nome="<?php echo $produto_promo['nome']; ?>" data-preco="<?php echo $produto_promo['preco']; ?>" style="display: block; width: 100%; text-align: center; background: #bfa37c; color: white; padding: 10px 0; margin-top: 15px; border: none; font-weight: bold; border-radius: 4px; font-size: 14px; cursor: pointer;">
                                 Adicionar à Sacola
                             </button>
                         </div>
                     </article>
+
+
+
                 <?php
                 }
                 ?>
@@ -671,6 +695,68 @@ $resultado = $conexao->query($sql);
             });
         });
     </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    const categoriaSelecionada = params.get("categoria");
+
+    if (categoriaSelecionada) {
+        const termo = categoriaSelecionada.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        // Lista de marcas francesas conhecidas para identificar os perfumes franceses na vitrine
+        const marcasFrancesas = [
+            "frances", "chanel", "dior", "lancome", "yves saint laurent", "ysl",
+            "carolina herrera", "paco rabanne", "jean paul", "giorgio armani",
+            "armani", "givenchy", "kenzo", "chloe", "guerlain", "hermes", "hugo boss", "montblanc"
+        ];
+
+        // 1. Esconde as outras seções (Ofertas e Skincare) para focar só na categoria clicada
+        const outrasSecoes = document.querySelectorAll("#ofertas-promocao, #skincare");
+        outrasSecoes.forEach(function(secao) {
+            secao.style.display = "none";
+        });
+
+        // 2. Filtra os cards da vitrine
+        const cards = document.querySelectorAll("#produtos .card-produto");
+        cards.forEach(function(card) {
+            const textoCard = card.innerText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            let corresponde = false;
+
+            if (termo === "frances") {
+                corresponde = marcasFrancesas.some(marca => textoCard.includes(marca));
+            } else {
+                corresponde = textoCard.includes(termo);
+            }
+
+            if (corresponde) {
+                card.style.setProperty("display", "flex", "important");
+            } else {
+                card.style.setProperty("display", "none", "important");
+            }
+        });
+
+        // 3. Atualiza o título e cria o botão de voltar
+        const tituloH2 = document.querySelector("#produtos .titulo-secao h2");
+        if (tituloH2) {
+            const nomeBonito = termo === "frances" ? "Franceses" : (termo === "arabe" ? "Árabes" : categoriaSelecionada + "s");
+            tituloH2.innerText = "Perfumes " + nomeBonito;
+        }
+
+        const tituloSecao = document.querySelector("#produtos .titulo-secao");
+        if (tituloSecao) {
+            const btnLimpar = document.createElement("a");
+            btnLimpar.href = "index.php#produtos";
+            btnLimpar.innerText = "✕ Ver toda a loja novamente";
+            btnLimpar.className = "btn-limpar-filtro";
+            tituloSecao.appendChild(btnLimpar);
+        }
+    }
+});
+</script>
+
+
+
 </body>
 
 </html>

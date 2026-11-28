@@ -2053,7 +2053,6 @@ p.pix-vitrine {
     font-size: 20px !important;
     font-weight: 700 !important;
 }
-
 /* Diminui e ajusta o bloco Qtd ao lado do preço */
 #skincare .card-produto .qtd-estoque {
     display: inline-block !important;
@@ -2301,11 +2300,11 @@ p.pix-vitrine {
 }
 
 
-/* --- EMPURRÃO DE MARGEM EXCLUSIVO PARA A QUANTIDADE --- */
+
 .qtd-estoque {
     display: inline-block !important;
     position: relative !important;
-
+/* --- EMPURRÃO DE MARGEM EXCLUSIVO PARA A QUANTIDADE --- */
     /* Zera o empurrão automático que jogava ela para a direita */
     margin-right: auto !important;
 
@@ -2885,6 +2884,7 @@ footer img[src*="logo"],
         min-height: 28px !important;
         display: -webkit-box !important;
         -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
         -webkit-box-orient: vertical !important;
         overflow: hidden !important;
     }
@@ -2941,102 +2941,716 @@ footer img[src*="logo"],
     }
 
     /* =====================================================
-       CORREÇÃO CIRÚRGICA: CARDS PEQUENOS E SEM CORTES
+       PADRÃO IDÊNTICO: DESTAQUES, OFERTAS E SKINCARE
     ===================================================== */
 
-
-    /* 1. Centraliza as seções por igual nas duas bordas */
+    /* 1. Seções alinhadas com margem igual nas duas bordas */
     main section.secao-produtos,
     main section#produtos,
     main section#ofertas-promocao,
     main section#skincare {
-        padding: 15px 12px !important;
+        padding: 12px 10px !important;
         margin: 0 auto !important;
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
     }
 
-    /* 2. Grade de 2 colunas exatas (50% / 50%) sem vazar para a direita */
+    /* 2. Grade de 2 colunas iguais e 100% preenchidas nas 3 seções */
     main section.secao-produtos .produtos,
     main section.secao-produtos .produtos-grid,
-    main section#ofertas-promocao>div:not(.titulo-secao),
+    main section#produtos .produtos,
+    main section#ofertas-promocao .produtos-grid,
     main section#skincare .produtos-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
         gap: 10px !important;
         width: 100% !important;
         max-width: 100% !important;
         padding: 0 !important;
         margin: 0 auto !important;
-        justify-content: center !important;
         box-sizing: border-box !important;
     }
 
-    /* 3. Card compacto, menor e na mesma altura */
+    /* 3. Card padrão nas 3 seções */
     main section.secao-produtos .card-produto,
+    main section#produtos .card-produto,
     main section#ofertas-promocao .card-produto,
     main section#skincare .card-produto {
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        min-height: auto !important;
-        padding: 6px !important;
+        height: 100% !important;
+        padding: 8px !important;
         margin: 0 !important;
-        border-radius: 8px !important;
+        border-radius: 10px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
-        overflow: hidden !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. Foto bem menor para diminuir a altura do card */
-    main section.secao-produtos .card-produto .foto-produto,
+    /* 4. Caixa da foto com a mesma altura exata (vence o height: 250px inline) */
+    main section.secao-produtos .card-produto .produto-imagem-wrapper,
+    main section#produtos .card-produto .produto-imagem-wrapper,
+    main section#ofertas-promocao .card-produto>div:first-child,
+    main section#skincare .card-produto>div:first-child {
+        width: 100% !important;
+        height: 130px !important;
+        min-height: 130px !important;
+        max-height: 130px !important;
+        padding: 0 !important;
+        margin: 0 0 6px 0 !important;
+        overflow: hidden !important;
+        border-radius: 8px !important;
+        display: block !important;
+    }
+
     main section.secao-produtos .card-produto img,
+    main section#produtos .card-produto img,
     main section#ofertas-promocao .card-produto img,
     main section#skincare .card-produto img {
+        display: block !important;
         width: 100% !important;
-        height: 95px !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         object-fit: cover !important;
-        margin-bottom: 5px !important;
-        border-radius: 6px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 8px !important;
     }
 
-    /* 5. Textos e preços enxutos */
-    main section.secao-produtos .card-produto h3 {
-        font-size: 12px !important;
-        margin: 2px 0 !important;
+    /* 5. Container das informações sem margem extra */
+    main section.secao-produtos .card-produto .produto-info,
+    main section#ofertas-promocao .card-produto>div:last-child,
+    main section#skincare .card-produto>div:last-child {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        justify-content: space-between !important;
+        text-align: left !important;
+    }
+
+    /* 6. Marca/Categoria em 1 linha discreta */
+    main section.secao-produtos .card-produto .produto-categoria,
+    main section#ofertas-promocao .card-produto span:first-of-type,
+    main section#skincare .card-produto span:first-of-type {
+        display: block !important;
+        font-size: 8.5px !important;
         line-height: 1.2 !important;
+        margin: 0 0 2px 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }
 
-    main section.secao-produtos .card-produto p {
-        font-size: 11px !important;
-        margin: 2px 0 !important;
-        line-height: 1.2 !important;
-    }
-
-    main section.secao-produtos .preco-principal {
+    /* 7. Nome do produto em até 2 linhas iguais */
+    main section.secao-produtos .card-produto h4,
+    main section#produtos .card-produto h4,
+    main section#ofertas-promocao .card-produto h4,
+    main section#skincare .card-produto h4 {
         font-size: 12px !important;
-        margin: 2px 0 !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+        height: 30px !important;
+        margin: 0 0 4px 0 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        white-space: normal !important;
     }
 
-    main section.secao-produtos .parcelas-vitrine,
-    main section.secao-produtos .pix-vitrine {
+    /* 8. Oculta a descrição longa nas 3 seções */
+    main section.secao-produtos .card-produto p.produto-desc,
+    main section#ofertas-promocao .card-produto p:not(.parcelas-vitrine):not(.pix-vitrine),
+    main section#skincare .card-produto p:not(.parcelas-vitrine):not(.pix-vitrine) {
+        display: none !important;
+    }
+
+    /* 9. Preço e Estoque alinhados lado a lado */
+    main section.secao-produtos .card-produto .produto-meta,
+    main section#ofertas-promocao .card-produto .produto-meta,
+    main section#skincare .card-produto .produto-meta {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        margin: 2px 0 4px 0 !important;
+    }
+
+    main section.secao-produtos .card-produto .produto-preco,
+    main section#ofertas-promocao .card-produto .produto-preco,
+    main section#skincare .card-produto .produto-preco {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+    }
+
+    main section.secao-produtos .card-produto .produto-estoque,
+    main section#ofertas-promocao .card-produto .produto-estoque,
+    main section#skincare .card-produto .produto-estoque {
         font-size: 8px !important;
-        line-height: 1.15 !important;
-        margin: 1px 0 !important;
+        padding: 2px 5px !important;
+        white-space: nowrap !important;
     }
 
-    /* 6. Botões finos para não esticar o card */
-    main section.secao-produtos .btn-comprar,
-    main section.secao-produtos .btn-add-carrinho,
-    main section.secao-produtos .card-produto button,
-    main section.secao-produtos .card-produto a {
-        padding: 4px 4px !important;
-        font-size: 10px !important;
-        margin-top: 3px !important;
+    /* 10. Parcelas e Pix iguais */
+    main section.secao-produtos .card-produto .info-pagamento-vitrine,
+    main section#ofertas-promocao .card-produto .info-pagamento-vitrine,
+    main section#skincare .card-produto .info-pagamento-vitrine {
+        margin: 0 0 6px 0 !important;
+    }
+
+    main section.secao-produtos .card-produto .parcelas-vitrine,
+    main section.secao-produtos .card-produto .pix-vitrine,
+    main section#ofertas-promocao .card-produto .parcelas-vitrine,
+    main section#ofertas-promocao .card-produto .pix-vitrine,
+    main section#skincare .card-produto .parcelas-vitrine,
+    main section#skincare .card-produto .pix-vitrine {
+        font-size: 8.5px !important;
+        line-height: 1.25 !important;
+        margin: 1px 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    main section.secao-produtos .card-produto .parcelas-vitrine strong,
+    main section#ofertas-promocao .card-produto .parcelas-vitrine strong,
+    main section#skincare .card-produto .parcelas-vitrine strong {
+        font-size: 9.5px !important;
+    }
+
+    /* 11. Botão padrão no rodapé do card */
+    main section.secao-produtos .card-produto .btn-comprar,
+    main section#produtos .card-produto .btn-comprar,
+    main section#ofertas-promocao .card-produto .btn-comprar,
+    main section#ofertas-promocao .card-produto button,
+    main section#skincare .card-produto .btn-comprar,
+    main section#skincare .card-produto button {
+        width: 100% !important;
+        padding: 7px 4px !important;
+        margin-top: auto !important;
+        font-size: 10.5px !important;
+        border-radius: 6px !important;
+        line-height: 1.1 !important;
+    }
+
+
+
+    /* =====================================================
+       PÁGINA DE DETALHES DO PRODUTO NO CELULAR (produto.php)
+    ===================================================== */
+    .container-detalhes {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        margin: 15px 12px !important;
+        padding: 18px 15px !important;
+        gap: 20px !important;
+        width: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .container-detalhes .foto-produto {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .container-detalhes .foto-produto img {
+        max-width: 260px !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 8px !important;
+    }
+
+    .container-detalhes .info-produto {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .container-detalhes .info-produto h1 {
+        font-size: 22px !important;
+        line-height: 1.25 !important;
+    }
+
+    .container-detalhes .marca-sub {
+        font-size: 12px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .container-detalhes .descricao-longa {
+        font-size: 14px !important;
+        text-align: center !important;
+        margin-bottom: 20px !important;
+    }
+
+    .container-detalhes .preco-detalhe {
+        font-size: 24px !important;
+        margin: 15px 0 !important;
+    }
+
+    .container-detalhes .btn-whats-detalhe {
+        width: 100% !important;
+        padding: 14px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* =====================================================
+       REMOVE O RISCO BRANCO DO TOPO DAS FOTOS NOS CARDS
+    ===================================================== */
+    main section.secao-produtos .card-produto .produto-imagem-wrapper,
+    main section#produtos .card-produto .produto-imagem-wrapper,
+    main section#ofertas-promocao .card-produto > div:first-child,
+    main section#skincare .card-produto > div:first-child {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-top: 0 !important;
+        line-height: 0 !important;
+    }
+
+    main section.secao-produtos .card-produto .produto-imagem-wrapper a,
+    main section.secao-produtos .card-produto .produto-imagem-wrapper img,
+    main section#ofertas-promocao .card-produto img,
+    main section#skincare .card-produto img {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        vertical-align: top !important;
+    }
+
+
+    /* =====================================================
+       VENCE A REGRA DA LINHA 1685 E PADRONIZA TODOS OS PREÇOS
+    ===================================================== */
+    main section.secao-produtos .card-produto .produto-meta,
+    main section#produtos .card-produto .produto-meta,
+    main section#ofertas-promocao .card-produto .produto-meta,
+    main section#skincare .card-produto .produto-meta {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+    }
+
+    main section.secao-produtos .card-produto .produto-preco,
+    main section#produtos .card-produto .produto-preco,
+    main section#ofertas-promocao .produtos-grid .card-produto .produto-preco,
+    main section#ofertas-promocao .produtos-grid .card-produto strong:not(.parcelas-vitrine strong),
+    main section#ofertas-promocao .produtos-grid .card-produto span[style*="font-weight"],
+    main section#skincare .produtos-grid .card-produto .produto-preco,
+    main section#skincare .produtos-grid .card-produto strong:not(.parcelas-vitrine strong),
+    main section#skincare .produtos-grid .card-produto span[style*="font-weight"] {
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    /* =====================================================
+       PADRÃO ÚNICO: DESTAQUES, OFERTAS E SKINCARE (CELULAR)
+    ===================================================== */
+
+    /* 1. Marca / Categoria (mesmo tamanho pequeno nas 3 seções) */
+    html body main section#produtos .card-produto .produto-categoria,
+    html body main section#ofertas-promocao .card-produto .produto-categoria,
+    html body main section#skincare .card-produto .marca-produto {
+        display: block !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 2px 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    /* 2. Nome do produto igual nas 3 seções (12px) */
+    html body main section#produtos .card-produto h4.produto-name,
+    html body main section#ofertas-promocao .card-produto h4.produto-name,
+    html body main section#skincare .card-produto h3 {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+        height: 30px !important;
+        margin: 0 0 4px 0 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        white-space: normal !important;
+    }
+
+    /* 3. Esconde a descrição longa nas 3 seções */
+    html body main section#produtos .card-produto .produto-desc,
+    html body main section#ofertas-promocao .card-produto .produto-desc,
+    html body main section#skincare .card-produto .descricao-curta-produto {
+        display: none !important;
+    }
+
+    /* 4. Linha do Preço e Estoque (sem fundo branco e alinhados) */
+    html body main section#produtos .card-produto .produto-meta,
+    html body main section#ofertas-promocao .card-produto .produto-meta,
+    html body main section#skincare .card-produto .linha-preco-estoque {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        margin: 2px 0 4px 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* 5. Preço Principal padronizado (16px) e sem fundo branco */
+    html body main section#produtos .card-produto .produto-preco,
+    html body main section#ofertas-promocao .card-produto .produto-preco,
+    html body main section#skincare .card-produto .preco-principal {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        line-height: 1.15 !important;
+        white-space: nowrap !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    /* 6. Etiqueta de Estoque (Qtd) redondinha e igual nas 3 seções */
+    html body main section#produtos .card-produto .produto-estoque,
+    html body main section#ofertas-promocao .card-produto .produto-estoque,
+    html body main section#skincare .card-produto .qtd-estoque {
+        display: inline-block !important;
+        font-size: 8.5px !important;
+        line-height: 1.1 !important;
+        padding: 3px 8px !important;
+        border-radius: 50px !important;
+        background-color: #f3f3f3 !important;
+        color: #666 !important;
+        border: 1px solid #e5e5e5 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* 7. Parcelas e Pix idênticos nas 3 seções */
+    html body main section#produtos .card-produto .parcelas-vitrine,
+    html body main section#produtos .card-produto .pix-vitrine,
+    html body main section#ofertas-promocao .card-produto .parcelas-vitrine,
+    html body main section#ofertas-promocao .card-produto .pix-vitrine,
+    html body main section#skincare .card-produto .parcelas-vitrine,
+    html body main section#skincare .card-produto .pix-vitrine {
+        font-size: 8.5px !important;
+        line-height: 1.25 !important;
+        margin: 1px 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    html body main section#produtos .card-produto .parcelas-vitrine strong,
+    html body main section#ofertas-promocao .card-produto .parcelas-vitrine strong,
+    html body main section#skincare .card-produto .parcelas-vitrine strong {
+        font-size: 9.5px !important;
     }
 }
 
-/* <-- Esta chave fecha o @media (max-width: 768px) lá da linha 2760 */
+
+
+@media (min-width: 1024px) {
+
+    /* 1. Grade de 3 colunas idênticas e niveladas no topo */
+    main section#produtos .produtos,
+    main section#ofertas-promocao .produtos-grid,
+    main section#skincare .produtos-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 24px !important;
+        max-width: 960px !important;
+        margin: 0 auto !important;
+        padding: 15px 20px !important;
+        box-sizing: border-box !important;
+        align-items: stretch !important;
+    }
+
+    /* 2. Card rosé compacto com subidinha suave no mouse */
+    main section#produtos .card-produto,
+    main section#ofertas-promocao .card-produto,
+    main section#skincare .card-produto {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        background-color: #f6e5e7 !important;
+        border: 1px solid #ebd2d6 !important;
+        border-radius: 16px !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    main section#produtos .card-produto:hover,
+    main section#ofertas-promocao .card-produto:hover,
+    main section#skincare .card-produto:hover {
+        transform: translateY(-6px) !important;
+        box-shadow: 0 12px 24px rgba(181, 101, 118, 0.22) !important;
+    }
+
+              /* 3. Aumenta o afastamento para 14px mantendo o fundo rosé sem faixas brancas */
+    main section#produtos .produto-imagem-wrapper,
+    main section#ofertas-promocao .produto-imagem-wrapper,
+    main section#skincare .produto-imagem-wrapper {
+        width: 100% !important;
+        height: 205px !important;
+        min-height: 205px !important;
+        max-height: 205px !important;
+        padding: 14px !important; /* Aumentado de 6px para 14px */
+        box-sizing: border-box !important;
+        margin-top: 0 !important;
+        margin-bottom: 12px !important;
+        background-color: #f2dcdf !important; /* Continua sem faixas brancas */
+        border-radius: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+    }
+
+    /* 4. Afasta o frasco um pouco mais (88%) */
+    main section#produtos .produto-imagem-wrapper img,
+    main section#ofertas-promocao .produto-imagem-wrapper img,
+    main section#skincare .produto-imagem-wrapper img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 88% !important;
+        max-height: 88% !important;
+        object-fit: contain !important;
+        border-radius: 8px !important;
+    }
+
+
+
+    /* 5. Esconde a descrição longa e alinha os textos e botões na mesma régua */
+    main section#produtos .produto-info,
+    main section#ofertas-promocao .produto-info,
+    main section#skincare .produto-info {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-grow: 1 !important;
+        padding: 0 4px !important;
+    }
+
+    main section#produtos .produto-info > p:not(.preco-principal):not(.parcelas-vitrine):not(.pix-vitrine),
+    main section#ofertas-promocao .produto-info > p:not(.preco-principal):not(.parcelas-vitrine):not(.pix-vitrine),
+    main section#skincare .produto-info > p:not(.preco-principal):not(.parcelas-vitrine):not(.pix-vitrine) {
+        display: none !important;
+    }
+
+    main section#produtos .produto-info h3,
+    main section#ofertas-promocao .produto-info h3,
+    main section#skincare .produto-info h3 {
+        font-size: 16px !important;
+        line-height: 1.25 !important;
+        min-height: 40px !important;
+        margin: 2px 0 6px 0 !important;
+    }
+
+    main section#produtos .card-produto button,
+    main section#ofertas-promocao .card-produto button,
+    main section#skincare .card-produto button,
+    main section#produtos .card-produto .btn-comprar,
+    main section#ofertas-promocao .card-produto .btn-comprar,
+    main section#skincare .card-produto .btn-comprar {
+        width: 100% !important;
+        padding: 9px 14px !important;
+        font-size: 13px !important;
+        border-radius: 25px !important;
+        margin-top: auto !important;
+    }
+}
+
+
+
+
+/* Esconde o link extra no computador (pois no PC já aparece dentro do círculo BF) */
+.insta-topo-mobile {
+    display: none;
+}
+
+/* =====================================================
+   VERSÃO DE CELULAR: @BELLAFAGUNDESIMPORTS GRANDE E NÍTIDO
+   ===================================================== */
+@media (max-width: 1023px) {
+
+    /* Esconde o círculo pequeno no celular para não apertar a tela */
+    a.banner-decoracao {
+        display: none !important;
+    }
+
+    /* Mostra o @bellafagundesimports com letra bem maior e fácil de ler no celular */
+    .insta-topo-mobile {
+        display: inline-block !important;
+        font-family: 'Quicksand', sans-serif !important;
+        font-size: 15px !important; /* Letra bem maior e nítida para ler no celular */
+        font-weight: 700 !important;
+        color: #8f4f5f !important;
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        padding: 8px 18px !important;
+        border-radius: 25px !important;
+        border: 1px solid #dfb7bf !important;
+        text-decoration: none !important;
+        margin-bottom: 14px !important;
+        box-shadow: 0 3px 10px rgba(143, 79, 95, 0.12) !important;
+    }
+}
+
+
+/* Botão elegante para voltar a mostrar todos os perfumes após filtrar categoria */
+.btn-limpar-filtro {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    background-color: #f6e5e7;
+    color: #8f4f5f;
+    border: 1px solid #dfb7bf;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn-limpar-filtro:hover {
+    background-color: #8f4f5f;
+    color: #ffffff;
+}
+
+
+
+
+/* Exibe o botão @bellafagundesimports APENAS no Computador (sem mexer no celular!) */
+@media (min-width: 1024px) {
+    section.banner#inicio a.insta-topo-mobile {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-family: 'Quicksand', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        color: #8f4f5f !important;
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        padding: 8px 18px !important;
+        border-radius: 25px !important;
+        border: 1px solid #dfb7bf !important;
+        text-decoration: none !important;
+        margin-bottom: 14px !important;
+        box-shadow: 0 3px 10px rgba(143, 79, 95, 0.14) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    section.banner#inicio a.insta-topo-mobile:hover {
+        background-color: #8f4f5f !important;
+        color: #ffffff !important;
+        transform: translateY(-2px) !important;
+    }
+}
+
+
+
+
+
+/* Posiciona o botão @bellafagundesimports perfeitamente EM CIMA de "Beleza • Perfumaria • Elegância" */
+@media (min-width: 1024px) {
+    section.banner#inicio a.insta-topo-mobile {
+        display: table !important; /* Coloca o botão em sua própria linha, bem acima da frase */
+        font-family: 'Quicksand', sans-serif !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        color: #8f4f5f !important;
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        padding: 8px 18px !important;
+        border-radius: 25px !important;
+        border: 1px solid #dfb7bf !important;
+        text-decoration: none !important;
+        margin-bottom: 16px !important; /* Respiro elegante entre o botão e a frase abaixo */
+        box-shadow: 0 3px 10px rgba(143, 79, 95, 0.14) !important;
+        transition: all 0.3s ease !important;
+    }
+
+    section.banner#inicio a.insta-topo-mobile svg {
+        vertical-align: middle !important;
+        margin-right: 6px !important;
+        margin-top: -2px !important;
+    }
+
+    section.banner#inicio a.insta-topo-mobile:hover {
+        background-color: #8f4f5f !important;
+        color: #ffffff !important;
+        transform: translateY(-2px) !important;
+    }
+}
+
+
+/* Organiza os 5 cards de categorias em uma linha elegante no Computador (sem mexer no celular!) */
+@media (min-width: 1024px) {
+    section.secao-categorias .categorias {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+        max-width: 1180px !important;
+        margin: 0 auto !important;
+    }
+
+    section.secao-categorias .categoria {
+        padding: 24px 14px !important;
+    }
+
+    /* Cor suave delicada para o card de Skincare combinando com os outros */
+    section.secao-categorias .categoria-skincare {
+        background-color: #f4ecee !important;
+    }
+}
+
+
+
+
+/* =====================================================
+   ALINHA OS 5 CARDS NO CELULAR (SKINCARE DO MESMO TAMANHO NO MEIO)
+   ===================================================== */
+@media (max-width: 1023px) {
+
+    section.secao-categorias .categorias {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        padding: 0 14px !important;
+    }
+
+    /* Deixa o card Skincare exatamente da mesma largura dos outros e centralizado no meio */
+    section.secao-categorias .categoria-skincare {
+        grid-column: 1 / -1 !important;
+        width: calc(50% - 6px) !important;
+        justify-self: center !important;
+        background-color: #f4ecee !important;
+    }
+}
+
+
+
+
+
