@@ -12,3 +12,16 @@ Plataforma completa de e-commerce desenvolvida para vitrine, busca e venda de pe
 - **Front-end:** HTML5, CSS3 (Layout responsivo e estilização personalizada) e Google Fonts.
 - **Back-end:** PHP.
 - **Banco de Dados:** MySQL.
+
+
+#### 🌐 Projetos em Produção
+
+* **🛍️ Bella Fagundes Imports** — E-commerce de perfumes importados e cosméticos desenvolvido com PHP, MySQL, JavaScript, HTML5 e CSS3.
+🔗 [Acessar loja online](https://bellafagundesimports.com.br)
+* **⚡ Eletricista 24h** — Sistema de agendamento online com painel administrativo protegido por login e controle de agenda desenvolvido com PHP e MySQL.
+🔗 [Acessar sistema online](https://bellafagundesimports.com.br/eletricista24h/)
+
+#### 📫 Vamos nos conectar?
+
+* 💼 **LinkedIn:** *(Fernando Fagundes)*
+* 🐙 **GitHub:** [github.com/fernando-fagundes95](https://github.com/fernando-fagundes95)
