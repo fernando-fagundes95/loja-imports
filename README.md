@@ -48,4 +48,3 @@ Para que o lojista tenha autonomia total sem depender de suporte técnico, desen
 
 • 💼 LinkedIn: https://www.linkedin.com/in/fernando-henrique-souza-fagundes-377527454/
 
-• 🐙 GitHub: https://github.com/fernando-fagundes95
