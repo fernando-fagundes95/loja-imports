@@ -44,6 +44,8 @@ Para que o lojista tenha autonomia total sem depender de suporte técnico, desen
 
 📫 Vamos nos conectar?
 
-• 🔗 Loja no ar: bellafagundesimports.com.br
+• 🔗 Loja no ar: https://bellafagundesimports.com.br/
+
 • 💼 LinkedIn: https://www.linkedin.com/in/fernando-henrique-souza-fagundes-377527454/
-• 🐙 GitHub: github.com/fernando-fagundes95
+
+• 🐙 GitHub: https://github.com/fernando-fagundes95
